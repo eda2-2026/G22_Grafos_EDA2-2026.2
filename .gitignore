@@ -1,0 +1,25 @@
+# Objetos e executáveis
+*.o
+*.out
+rota
+benchmark
+gerador
+test_*
+!test/test_*.c
+
+# Mapas grandes gerados para o benchmark (os pequenos de dados/ ficam versionados)
+dados/gerados/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editores e sistema
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Valgrind
+vgcore.*
