@@ -3,8 +3,8 @@ CFLAGS  = -std=c11 -Wall -Wextra -pedantic -O2
 DEBUG   = -std=c11 -Wall -Wextra -pedantic -g -O0
 LDLIBS  =
 
-# Módulos compartilhados (cresce conforme o projeto avança: fila.c, busca.c...)
-MODULOS = $(wildcard src/mapa.c src/fila.c src/busca.c)
+# Módulos compartilhados: todo src/*.c que não é programa (mapa, fila, busca, dfs...)
+MODULOS = $(filter-out src/rota.c src/benchmark.c,$(wildcard src/*.c))
 OBJS    = $(MODULOS:.c=.o)
 
 # Executáveis: cada um só entra no build quando o seu .c já existe
