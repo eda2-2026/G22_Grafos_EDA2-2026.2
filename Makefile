@@ -3,6 +3,12 @@ CFLAGS  = -std=c11 -Wall -Wextra -pedantic -O2
 DEBUG   = -std=c11 -Wall -Wextra -pedantic -g -O0
 LDLIBS  =
 
+# Quando a DFS (src/dfs.c) existir, a CLI e o benchmark passam a oferecê-la
+ifneq ($(wildcard src/dfs.c),)
+CFLAGS += -DTEM_DFS
+DEBUG  += -DTEM_DFS
+endif
+
 # Módulos compartilhados: todo src/*.c que não é programa (mapa, fila, busca, dfs...)
 MODULOS = $(filter-out src/rota.c src/benchmark.c,$(wildcard src/*.c))
 OBJS    = $(MODULOS:.c=.o)
