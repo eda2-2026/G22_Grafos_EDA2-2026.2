@@ -12,11 +12,14 @@ máquina); o tempo e o tamanho da rota completam o quadro.
 ![Esquinas visitadas por taxa de alagamento](resultados/graficos/visitados.png)
 
 Nos pares com rota, a **BFS bidirecional visita menos esquinas** que a BFS e a
-DFS em todos os tamanhos e taxas — tipicamente de **30 a 40% menos**. A 1 milhão
+DFS em todos os tamanhos e taxas — de **26% a 37% menos** que a BFS. A 1 milhão
 de esquinas sem alagamento, a BFS visita ≈ 478 mil esquinas e a bidirecional
 ≈ 327 mil; a 30% de alagamento, ≈ 288 mil contra ≈ 182 mil. É o ganho previsto:
 a BFS comum explora um "losango" em torno da base, enquanto a bidirecional
-explora dois losangos de metade do raio, cobrindo menos área. As três curvas
+explora dois losangos de metade do raio, cobrindo menos área. Numa grade
+aberta a teoria prevê metade das esquinas; o ganho medido é menor (cerca de
+um terço) porque os pares são sorteados e a borda do mapa e os alagamentos
+cortam os losangos de cada busca. As três curvas
 são retas em escala log-log, confirmando o custo **O(V)** no pior caso (na
 grade, E ≤ 4V).
 
@@ -44,11 +47,16 @@ resultado mais forte do experimento (gráfico à direita, em escala log).
 
 ![Tempo por consulta](resultados/graficos/tempo.png)
 
-O tempo por consulta acompanha o número de esquinas visitadas e cresce
-linearmente com V (O(V)), como esperado. Os valores absolutos dependem da
-máquina, mas a ordem entre as buscas segue a de esquinas visitadas: a
-bidirecional é a mais rápida nos pares com rota, e dispara na frente no caso do
-paciente isolado.
+O tempo por consulta cresce linearmente com V (O(V)), como esperado. A
+**DFS é a mais rápida por consulta** em quase todos os cenários, mas a rota que
+ela devolve chega a ser ~245× mais longa, o que a torna inútil para uma
+ambulância. Entre as buscas que garantem a rota mínima, a **bidirecional foi
+mais rápida que a BFS em 11 dos 12 cenários com alagamento**; sem alagamento,
+ficou um pouco mais lenta em todos os tamanhos, provavelmente porque, com duas
+buscas, usa o dobro de memória e aproveita menos o cache. A vantagem clara dela está nas
+esquinas visitadas e no caso do paciente isolado, não no tempo bruto. Os
+valores absolutos dependem da máquina e variam entre execuções, por isso a
+métrica principal do experimento é o número de esquinas visitadas.
 
 ### Conclusão: qual busca o SAMU deveria usar
 
