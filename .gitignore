@@ -23,3 +23,6 @@ __pycache__/
 
 # Valgrind
 vgcore.*
+
+# Executáveis do Windows (MinGW)
+*.exe

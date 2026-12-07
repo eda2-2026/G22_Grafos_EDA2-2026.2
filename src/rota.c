@@ -28,6 +28,10 @@
 #include <string.h>
 #include <time.h>
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 /* Mapas mais largos que isso nao sao desenhados (a linha quebraria no terminal) */
 #define MAX_COLUNAS_DESENHO 120
 
@@ -65,10 +69,18 @@ static void uso(const char *prog) {
     fprintf(stderr, " (padrao: bfs)\n");
 }
 
+/* Relógio de alta resolução, em milissegundos */
 static double agora_ms(void) {
+#ifdef _WIN32
+    LARGE_INTEGER freq, cont;
+    QueryPerformanceFrequency(&freq);
+    QueryPerformanceCounter(&cont);
+    return (double)cont.QuadPart * 1000.0 / (double)freq.QuadPart;
+#else
     struct timespec ts;
-    timespec_get(&ts, TIME_UTC);   /* C11: funciona no Linux e no Windows (MinGW/UCRT) */
+    timespec_get(&ts, TIME_UTC);   /* C11 */
     return ts.tv_sec * 1000.0 + ts.tv_nsec / 1e6;
+#endif
 }
 
 /* Le "L,C" e converte para id. Devolve 1 se deu certo. */

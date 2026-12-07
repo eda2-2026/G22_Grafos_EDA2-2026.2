@@ -1,4 +1,3 @@
-
 # Grafo_RotaDeEmergencia
 
 **Disciplina:** Estruturas de Dados 2 (EDA2) — 2026.2<br>
@@ -46,7 +45,7 @@ Os dados são **fictícios**, gerados pelo próprio projeto.
 - **Python** 3.10 ou superior com **matplotlib** (só para gerar os gráficos do benchmark)
 - **Valgrind** (opcional, para checar vazamentos de memória)
 
-No Windows, use o WSL (Ubuntu) ou o MinGW-w64 com `make`.
+No Windows com MinGW, use **`mingw32-make`** no lugar de `make` e rode os programas com `.\rota` em vez de `./rota` (o mesmo vale para `gerador`, `benchmark` e os testes). Os comandos abaixo também funcionam no WSL (Ubuntu) sem nenhuma mudança.
 
 ```bash
 sudo apt install build-essential valgrind python3-pip
