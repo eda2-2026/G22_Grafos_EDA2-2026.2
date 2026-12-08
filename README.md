@@ -12,6 +12,12 @@
 | 222006354 | Anna Clara Cardoso Evangelista Brandão |
 | 222006230 | Esdras de Sousa Nogueira |
 
+## Vídeo de apresentação
+
+[![Assista ao vídeo de apresentação](https://img.youtube.com/vi/ZLDJuaj0k9U/hqdefault.jpg)](https://www.youtube.com/watch?v=ZLDJuaj0k9U)
+
+▶️ **[Assista no YouTube](https://www.youtube.com/watch?v=ZLDJuaj0k9U)**
+
 ## Descrição do projeto
 
 Em dia de chuva forte, ruas alagam e uma ambulância precisa achar, em segundos, um caminho da base até o paciente que desvie dos pontos bloqueados. Se um novo alagamento aparece durante o trajeto, a rota precisa ser recalculada na hora.
